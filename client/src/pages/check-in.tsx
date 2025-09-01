@@ -172,7 +172,7 @@ export default function CheckIn() {
                         {checkIn.member.firstName} {checkIn.member.lastName}
                       </p>
                       <p className="text-sm text-muted-foreground">
-                        In for {calculateDuration(checkIn.checkInTime)} • Since {formatTime(checkIn.checkInTime)}
+                        In for {calculateDuration(checkIn.checkInTime!)} • Since {formatTime(checkIn.checkInTime!)}
                       </p>
                     </div>
                     <Button
@@ -224,8 +224,8 @@ export default function CheckIn() {
                       </p>
                       <p className="text-sm text-muted-foreground">
                         {checkIn.checkOutTime 
-                          ? `${formatTime(checkIn.checkInTime)} - ${formatTime(checkIn.checkOutTime)} (${calculateDuration(checkIn.checkInTime, checkIn.checkOutTime)})`
-                          : `Checked in at ${formatTime(checkIn.checkInTime)}`
+                          ? `${formatTime(checkIn.checkInTime!)} - ${formatTime(checkIn.checkOutTime)} (${calculateDuration(checkIn.checkInTime!, checkIn.checkOutTime)})`
+                          : `Checked in at ${formatTime(checkIn.checkInTime!)}`
                         }
                       </p>
                     </div>

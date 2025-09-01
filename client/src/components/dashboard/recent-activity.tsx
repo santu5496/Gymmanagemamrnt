@@ -48,7 +48,7 @@ export default function RecentActivity() {
     activities.push({
       type: checkIn.checkOutTime ? 'checkout' : 'checkin',
       member: checkIn.member,
-      time: new Date(checkIn.checkInTime),
+      time: new Date(checkIn.checkInTime!),
       description: checkIn.checkOutTime ? 'Checked out' : 'Checked in',
     });
   });
@@ -58,7 +58,7 @@ export default function RecentActivity() {
     activities.push({
       type: 'payment',
       member: payment.member,
-      time: new Date(payment.paymentDate),
+      time: new Date(payment.paymentDate!),
       description: `Payment processed • $${payment.amount}`,
     });
   });

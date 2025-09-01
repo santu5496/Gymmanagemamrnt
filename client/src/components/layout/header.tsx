@@ -12,6 +12,10 @@ const pageTitles: Record<string, { title: string; description: string }> = {
     title: "Members",
     description: "Manage gym members, memberships, and member information.",
   },
+  "/membership-plans": {
+    title: "Membership Plans",
+    description: "Create and manage membership plans and pricing.",
+  },
   "/check-in": {
     title: "Check-In/Out",
     description: "Monitor member check-ins and current gym occupancy.",

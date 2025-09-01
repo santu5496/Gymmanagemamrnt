@@ -249,7 +249,7 @@ export default function Payments() {
                       </td>
                       <td className="py-4 px-6">
                         <p className="text-sm text-foreground">
-                          {formatDate(payment.paymentDate)}
+                          {formatDate(payment.paymentDate!)}
                         </p>
                       </td>
                       <td className="py-4 px-6">

@@ -18,6 +18,7 @@ import {
   Download,
   BarChart3
 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import StatsChart from "@/components/reports/stats-chart";
 import type { 
   MemberWithPlan, 
@@ -65,14 +66,14 @@ export default function Reports() {
   }, {} as Record<string, number>) || {};
 
   const dailyCheckIns = checkIns?.reduce((acc, checkIn) => {
-    const date = new Date(checkIn.checkInTime).toDateString();
+    const date = new Date(checkIn.checkInTime!).toDateString();
     acc[date] = (acc[date] || 0) + 1;
     return acc;
   }, {} as Record<string, number>) || {};
 
   const monthlyPayments = payments?.reduce((acc, payment) => {
     if (payment.status === 'completed') {
-      const month = new Date(payment.paymentDate).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+      const month = new Date(payment.paymentDate!).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
       acc[month] = (acc[month] || 0) + parseFloat(payment.amount);
     }
     return acc;

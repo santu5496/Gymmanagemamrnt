@@ -54,7 +54,7 @@ export default function PaymentModal({ open, onOpenChange }: PaymentModalProps) 
       amount: "",
       paymentMethod: "card",
       status: "completed",
-      description: "",
+      description: ""
     },
   });
 

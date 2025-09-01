@@ -109,7 +109,7 @@ export class DatabaseStorage implements IStorage {
     if (search) {
       query = query.where(
         sql`${members.firstName} ILIKE ${`%${search}%`} OR ${members.lastName} ILIKE ${`%${search}%`} OR ${members.email} ILIKE ${`%${search}%`}`
-      );
+      ) as any;
     }
 
     const result = await query.limit(limit).offset(offset);
@@ -227,7 +227,7 @@ export class DatabaseStorage implements IStorage {
           gte(checkIns.checkInTime, startOfDay),
           lte(checkIns.checkInTime, endOfDay)
         )
-      );
+      ) as any;
     }
 
     const result = await query.limit(limit);
@@ -274,7 +274,7 @@ export class DatabaseStorage implements IStorage {
       .orderBy(desc(payments.paymentDate));
 
     if (memberId) {
-      query = query.where(eq(payments.memberId, memberId));
+      query = query.where(eq(payments.memberId, memberId)) as any;
     }
 
     const result = await query.limit(limit);
@@ -299,11 +299,11 @@ export class DatabaseStorage implements IStorage {
       .orderBy(desc(trainingSchedule.sessionDate));
 
     if (trainerId) {
-      query = query.where(eq(trainingSchedule.trainerId, trainerId));
+      query = query.where(eq(trainingSchedule.trainerId, trainerId)) as any;
     }
 
     if (memberId) {
-      query = query.where(eq(trainingSchedule.memberId, memberId));
+      query = query.where(eq(trainingSchedule.memberId, memberId)) as any;
     }
 
     const result = await query;

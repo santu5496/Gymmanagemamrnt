@@ -14,6 +14,7 @@ import {
 const navigationItems = [
   { path: "/", label: "Dashboard", icon: BarChart3 },
   { path: "/members", label: "Members", icon: Users },
+  { path: "/membership-plans", label: "Membership Plans", icon: Dumbbell },
   { path: "/check-in", label: "Check-In/Out", icon: DoorOpen },
   { path: "/trainers", label: "Trainers", icon: UserCheck },
   { path: "/equipment", label: "Equipment", icon: Settings },

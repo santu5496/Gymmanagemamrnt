@@ -7,6 +7,7 @@ import Sidebar from "@/components/layout/sidebar";
 import Header from "@/components/layout/header";
 import Dashboard from "@/pages/dashboard";
 import Members from "@/pages/members";
+import MembershipPlans from "@/pages/membership-plans";
 import CheckIn from "@/pages/check-in";
 import Trainers from "@/pages/trainers";
 import Equipment from "@/pages/equipment";
@@ -24,6 +25,7 @@ function Router() {
           <Switch>
             <Route path="/" component={Dashboard} />
             <Route path="/members" component={Members} />
+            <Route path="/membership-plans" component={MembershipPlans} />
             <Route path="/check-in" component={CheckIn} />
             <Route path="/trainers" component={Trainers} />
             <Route path="/equipment" component={Equipment} />
