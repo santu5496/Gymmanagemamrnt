@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -98,6 +99,9 @@ export default function AddMembershipPlanModal({ open, onOpenChange }: AddMember
       <DialogContent className="max-w-md" data-testid="add-plan-modal">
         <DialogHeader>
           <DialogTitle>Create Membership Plan</DialogTitle>
+          <DialogDescription>
+            Set up a new membership plan with pricing and duration.
+          </DialogDescription>
         </DialogHeader>
 
         <Form {...form}>
@@ -173,6 +177,7 @@ export default function AddMembershipPlanModal({ open, onOpenChange }: AddMember
                     <Textarea
                       placeholder="Plan description..."
                       {...field}
+                      value={field.value || ""}
                       data-testid="plan-description-input"
                     />
                   </FormControl>

@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -95,6 +96,9 @@ export default function PaymentModal({ open, onOpenChange }: PaymentModalProps) 
       <DialogContent className="max-w-md" data-testid="payment-modal">
         <DialogHeader>
           <DialogTitle>Record Payment</DialogTitle>
+          <DialogDescription>
+            Record a new payment transaction for a member.
+          </DialogDescription>
         </DialogHeader>
 
         <Form {...form}>
@@ -200,6 +204,7 @@ export default function PaymentModal({ open, onOpenChange }: PaymentModalProps) 
                     <Textarea
                       placeholder="Payment description..."
                       {...field}
+                      value={field.value || ""}
                       data-testid="description-input"
                     />
                   </FormControl>

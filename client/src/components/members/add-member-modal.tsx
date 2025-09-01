@@ -5,6 +5,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -109,6 +110,9 @@ export default function AddMemberModal({ open, onOpenChange }: AddMemberModalPro
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-auto" data-testid="add-member-modal">
         <DialogHeader>
           <DialogTitle>Add New Member</DialogTitle>
+          <DialogDescription>
+            Fill in the details below to register a new gym member.
+          </DialogDescription>
         </DialogHeader>
 
         <Form {...form}>
@@ -164,7 +168,7 @@ export default function AddMemberModal({ open, onOpenChange }: AddMemberModalPro
                   <FormItem>
                     <FormLabel>Phone Number</FormLabel>
                     <FormControl>
-                      <Input placeholder="Enter phone number" {...field} data-testid="phone-input" />
+                      <Input placeholder="Enter phone number" {...field} value={field.value || ""} data-testid="phone-input" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -177,7 +181,7 @@ export default function AddMemberModal({ open, onOpenChange }: AddMemberModalPro
                   <FormItem>
                     <FormLabel>Date of Birth</FormLabel>
                     <FormControl>
-                      <Input type="date" {...field} data-testid="dob-input" />
+                      <Input type="date" {...field} value={field.value || ""} data-testid="dob-input" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -217,7 +221,7 @@ export default function AddMemberModal({ open, onOpenChange }: AddMemberModalPro
                   <FormItem>
                     <FormLabel>Membership Start Date</FormLabel>
                     <FormControl>
-                      <Input type="date" {...field} data-testid="start-date-input" />
+                      <Input type="date" {...field} value={field.value || ""} data-testid="start-date-input" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -236,7 +240,7 @@ export default function AddMemberModal({ open, onOpenChange }: AddMemberModalPro
                   render={({ field }) => (
                     <FormItem>
                       <FormControl>
-                        <Input placeholder="Contact name" {...field} data-testid="emergency-name-input" />
+                        <Input placeholder="Contact name" {...field} value={field.value || ""} data-testid="emergency-name-input" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -248,7 +252,7 @@ export default function AddMemberModal({ open, onOpenChange }: AddMemberModalPro
                   render={({ field }) => (
                     <FormItem>
                       <FormControl>
-                        <Input placeholder="Contact phone" {...field} data-testid="emergency-phone-input" />
+                        <Input placeholder="Contact phone" {...field} value={field.value || ""} data-testid="emergency-phone-input" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
